@@ -3,6 +3,7 @@ import type {
   PluginSidebarItemProps,
 } from "@getpaseo/plugin/client";
 import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import { RecentsPanel } from "./client/recents-panel";
 import { RecentsScreen } from "./client/recents-screen";
 import { RecentsView } from "./client/recents-view";
 
@@ -26,6 +27,13 @@ export default function contribute(client: PluginClientContext) {
       description: "Ten most recent workspaces on top, then pinned and all by project.",
       Component: RecentsView,
     }),
+    client.addWorkspacePanel({
+      id: "recents",
+      title: "Recents",
+      icon: "History",
+      locations: ["workspace", "explorer"],
+      Component: RecentsPanel,
+    }),
     client.addCommandCenterItem({
       id: "open-recents",
       title: "Open recents",
@@ -33,6 +41,15 @@ export default function contribute(client: PluginClientContext) {
       context: "global",
       onSelect({ openScreen }) {
         openScreen({ screenId: "recents" });
+      },
+    }),
+    client.addCommandCenterItem({
+      id: "open-recents-side",
+      title: "Open recents on the side",
+      icon: "PanelRight",
+      context: "workspace",
+      onSelect({ workspaceLayout }) {
+        workspaceLayout.open({ panelId: "recents" }, { placement: { type: "explorer" } });
       },
     }),
   ];
