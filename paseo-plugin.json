@@ -2,6 +2,7 @@
   "id": "paseo-recents",
   "name": "Recents",
   "description": "Ten most recent workspaces on top, across projects.",
+  "media": ["assets/screenshot-en.png"],
   "requirements": {
     "paseo": ">=0.21.1"
   }
